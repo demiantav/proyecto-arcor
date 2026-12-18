@@ -12,7 +12,8 @@ El autor definió que el deploy será en GitHub Pages y que se encargará person
 - El build de producción usa `base: '/proyecto-arcor/'` por defecto, configurable con la variable de entorno `VITE_BASE_PATH`. En desarrollo se usa `/`.
 - El router (`createBrowserRouter`) recibe su `basename` desde `import.meta.env.BASE_URL`, por lo que funciona tanto en local como en el subpath de Pages.
 - Un plugin de Vite genera `dist/404.html` en cada build usando la misma variable `base` del proyecto: redirige la ruta profunda a `index.html?redirect=...` conservando path, query y hash. `src/main.tsx` restaura la URL antes de montar React. No hay que editar el fallback a mano si cambia la base.
-- No se incluye workflow de deploy ni credenciales: el autor lo gestiona. El README documenta el comando de build y la carpeta `dist/`.
+- El deploy se hace con `.github/workflows/deploy.yml`: en cada push a `main` (o ejecución manual) corre `npm ci`, lint, tests y build, sube `dist/` con `actions/upload-pages-artifact` y publica con `actions/deploy-pages`. Requiere configurar una única vez **Settings → Pages → Source: GitHub Actions**.
+- El workflow obtiene la base con `actions/configure-pages` y la pasa como `VITE_BASE_PATH` al build; si cambia el nombre del repositorio o se usa un dominio propio, no hay que editar archivos del proyecto.
 
 ## Alternativas consideradas
 

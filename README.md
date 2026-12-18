@@ -192,13 +192,22 @@ Los tipos de cada feature viven en su carpeta (`*.types.ts`). Los tipos comparti
 
 ## Deploy en GitHub Pages
 
-El autor gestiona el deploy. El proyecto queda preparado para publicarse como sitio estático:
+El repo incluye [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). En cada push a `main` (o ejecución manual) instala dependencias con `npm ci`, corre lint y tests, compila Vite y publica `dist/` con las acciones oficiales de Pages.
+
+**Configuración única en GitHub (importante):**
+
+1. Ir a **Settings → Pages → Build and deployment**.
+2. En **Source**, elegir **GitHub Actions** (no “Deploy from a branch”).
+3. Hacer push a `main` o ejecutar manualmente el workflow **Deploy to GitHub Pages** desde la pestaña **Actions**.
+
+Si Pages queda en “Deploy from a branch”, publica el `index.html` fuente de la raíz (que referencia `/src/main.tsx`) y la app se ve en blanco.
+
+Detalles del build:
 
 - `npm run build` genera `dist/`.
-- En producción, Vite usa `base: '/proyecto-arcor/'` por defecto para el repositorio de GitHub Pages. Se puede cambiar con `VITE_BASE_PATH` (ver `.env.example`).
+- En producción, Vite usa `base: '/proyecto-arcor/'` por defecto. En el workflow, `VITE_BASE_PATH` se toma de `configure-pages` para que también funcione si cambia el nombre del repo o se usa un dominio propio.
 - El router (`createBrowserRouter`) toma el `basename` de `import.meta.env.BASE_URL`.
 - Un plugin de Vite genera `dist/404.html` en cada build con la misma base: redirige rutas profundas a `index.html` conservando path, query y hash, y `src/main.tsx` restaura la URL antes de montar React.
-- Si el repositorio cambia de nombre o se usa un dominio propio, solo hay que actualizar `VITE_BASE_PATH`; el router y el fallback se generan con esa base.
 
 ## Recorrido de la migración
 
