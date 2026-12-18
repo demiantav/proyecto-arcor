@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T23:10:00.000Z",
+  "title": "Design System: Ruta Arcor",
+  "extensions": {
+    "colorMeta": {
+      "midnight": {
+        "role": "neutral",
+        "displayName": "Midnight",
+        "canonical": "#020024",
+        "tonalRamp": ["#020024", "#11113d", "#23235a", "#3b3b7d", "#5f5fa4", "#8b8bc8", "#bdbde6", "#eeeefc"]
+      },
+      "royal": {
+        "role": "primary",
+        "displayName": "Royal Night",
+        "canonical": "#090979",
+        "tonalRamp": ["#05053d", "#090979", "#1515a8", "#3030d1", "#5b5bea", "#8c8cf3", "#bdbdf9", "#eeeefd"]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Route Blue",
+        "canonical": "#2447d8",
+        "tonalRamp": ["#111c5e", "#162b8a", "#1c38b3", "#2447d8", "#5774e6", "#8ba0ef", "#bdcaf7", "#eef2fd"]
+      },
+      "primary-hover": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "#f5a524",
+        "tonalRamp": ["#4d3000", "#7a4c00", "#ad6d00", "#d98d13", "#f5a524", "#f9bf61", "#fcd99b", "#fef3dc"]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Approved Green",
+        "canonical": "#3b6f20",
+        "tonalRamp": ["#152a0b", "#234613", "#315f1b", "#3b6f20", "#5f9a3f", "#8dbf71", "#c0ddaa", "#eff7ea"]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Rejected Red",
+        "canonical": "#ad252c",
+        "tonalRamp": ["#3f0d10", "#6c171c", "#8f1d23", "#ad252c", "#d34f56", "#e8868b", "#f4bdc0", "#fceeef"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos de bienvenida y pantallas principales."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Encabezados de sección."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de comercio, objetivo y opciones de menú."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Consignas, ayudas y descripciones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de formulario, estados y metadatos."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 18px 40px -24px rgb(2 0 36 / 55%)",
+        "purpose": "Tarjetas de estado, panel de login y superficies principales."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 8px 18px -10px rgb(2 0 36 / 45%)",
+        "purpose": "Botones primarios y opciones del menú."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Entrada de página y elevación de tarjetas."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Hover, foco y cambios de color."
+      },
+      {
+        "name": "duration-base",
+        "value": "220ms",
+        "purpose": "Entrada de página y transformaciones."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de cada pantalla.",
+      "html": "<button class=\"ds-btn\">Ingresar</button>",
+      "css": ".ds-btn { min-height: 44px; padding: 12px 20px; border: 0; border-radius: 14px; background: #2447d8; color: #fff; font: 700 15px/1.2 Roboto, sans-serif; box-shadow: 0 8px 18px -10px rgb(2 0 36 / 45%); transition: background-color 150ms ease, color 150ms ease; } .ds-btn:hover { background: #f5a524; color: #17192b; } .ds-btn:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; } .ds-btn:disabled { opacity: .52; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "description": "Acción secundaria sobre fondos oscuros o claros.",
+      "html": "<button class=\"ds-btn-secondary\">Verificar señal</button>",
+      "css": ".ds-btn-secondary { min-height: 44px; padding: 12px 20px; border: 1px solid #d9deee; border-radius: 14px; background: #fff; color: #14172b; font: 700 15px/1.2 Roboto, sans-serif; } .ds-btn-secondary:hover { background: #e9edf7; } .ds-btn-secondary:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "description": "Etiqueta de estado con ícono y texto; sobre tarjeta de color usa fondo oscuro translúcido.",
+      "html": "<span class=\"ds-pill\">Aprobado</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #e3f1dc; color: #2d5717; font: 700 13px/1.25 Roboto, sans-serif; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Campo con label visible, ayuda y error accesible.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">Correo electrónico</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"nombre@ejemplo.com\" />",
+      "css": ".ds-label { display: block; margin-bottom: 6px; color: #14172b; font: 600 14px/1.4 Roboto, sans-serif; } .ds-input { width: 100%; min-height: 46px; padding: 11px 14px; border: 1px solid #d9deee; border-radius: 10px; background: #fff; color: #14172b; font: 400 16px/1.4 Roboto, sans-serif; } .ds-input:focus { border-color: #2447d8; outline: none; box-shadow: 0 0 0 3px rgb(36 71 216 / 20%); }"
+    },
+    {
+      "name": "PDV Card",
+      "kind": "card",
+      "refersTo": "card-status",
+      "description": "Tarjeta de comercio con estado, progreso y navegación a sus objetivos.",
+      "html": "<a class=\"ds-pdv-card\" href=\"#\"><span class=\"ds-pdv-title\">Kiosco El Trébol</span><span class=\"ds-pdv-meta\">Av. Los Tilos 1420</span><span class=\"ds-pdv-pill\">Con rechazos</span></a>",
+      "css": ".ds-pdv-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 20px; background: #ad252c; color: #fff; font-family: Roboto, sans-serif; text-decoration: none; box-shadow: 0 18px 40px -24px rgb(2 0 36 / 55%); } .ds-pdv-title { font-size: 18px; font-weight: 700; } .ds-pdv-meta { color: rgb(255 255 255 / 86%); font-size: 14px; } .ds-pdv-pill { align-self: flex-start; padding: 5px 10px; border: 1px solid rgb(255 255 255 / 26%); border-radius: 999px; background: rgb(2 0 36 / 26%); font-size: 13px; font-weight: 700; } .ds-pdv-card:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }"
+    },
+    {
+      "name": "Screen Header",
+      "kind": "nav",
+      "description": "Barra sticky con volver, logo centrado y acceso al inicio.",
+      "html": "<header class=\"ds-header\"><button class=\"ds-header-btn\" aria-label=\"Volver\">←</button><span class=\"ds-header-brand\">Grupo Arcor</span><a class=\"ds-header-btn\" href=\"#\" aria-label=\"Ir al inicio\">⌂</a></header>",
+      "css": ".ds-header { position: sticky; top: 0; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px; min-height: 56px; padding: 6px 16px; border-bottom: 1px solid rgb(255 255 255 / 16%); background: rgb(9 9 121 / 62%); backdrop-filter: blur(16px); color: #fff; font-family: Roboto, sans-serif; } .ds-header-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 50%; background: rgb(255 255 255 / 8%); color: #fff; text-decoration: none; } .ds-header-brand { justify-self: center; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La ruta clara",
+    "overview": "La interfaz hereda el mundo visual de la maqueta original: una noche azul profunda con un destello azure, un panel translúcido para entrar y acciones azul que se encienden en orange. La calidad se juega en la precisión operativa —tarjetas legibles, estados inequívocos, formularios tranquilos— y no en agregar decoración.\n\nEl uso real es móvil, en un comercio y con una mano. Por eso la composición es una columna central de lectura rápida sobre el fondo a pantalla completa, con controles grandes y separación generosa. En escritorio se conserva la misma columna; solo el dashboard se ensancha.",
+    "keyCharacteristics": [
+      "Gradiente azul profundo heredado como único fondo de la aplicación.",
+      "Superficies de estado saturadas y con texto blanco de alto contraste.",
+      "Acento orange reservado para hover, foco y estados que requieren atención.",
+      "Una sola familia tipográfica, Roboto, con jerarquía por peso y tamaño.",
+      "Movimiento breve y funcional; el contenido siempre está visible por defecto."
+    ],
+    "rules": [
+      {
+        "name": "The State Wears Its Name Rule",
+        "body": "El color de estado nunca viaja solo: toda tarjeta muestra además la etiqueta escrita y un ícono.",
+        "section": "colors"
+      },
+      {
+        "name": "The Orange Is For Action Rule",
+        "body": "El orange no se usa como decoración de fondo ni en texto sobre blanco; aparece en hover, foco y señales de atención con texto oscuro.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do mantener el gradiente `linear-gradient(325deg, #090979 2%, #0066dd 12%, #020024 72%)` como fondo de toda la app.",
+      "Do usar Route Blue para la acción principal y Signal Orange solo con texto oscuro.",
+      "Do comunicar estado con etiqueta, ícono y color a la vez.",
+      "Do mantener foco visible y áreas táctiles de al menos 44px.",
+      "Do respetar `prefers-reduced-motion` y dejar el contenido visible sin animación."
+    ],
+    "donts": [
+      "Don't usar gradientes en texto, emojis como íconos ni fuentes de íconos externas.",
+      "Don't poner texto blanco sobre Signal Orange o sobre los verdes claros de la maqueta original.",
+      "Don't introducir una segunda tipografía ni tarjetas anidadas.",
+      "Don't usar modales para tareas que pueden resolverse en línea.",
+      "Don't mostrar datos reales, marcas de terceros ni canales de soporte inventados."
+    ]
+  }
+}

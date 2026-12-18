@@ -1,0 +1,23 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--page-gutter) var(--space-12);
+}
+
+.wide {
+  max-width: var(--wide-max);
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding-top: var(--space-8);
+  }
+}

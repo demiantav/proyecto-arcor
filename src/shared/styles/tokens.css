@@ -1,0 +1,77 @@
+:root {
+  /* Identidad heredada de la maqueta original */
+  --color-midnight: #020024;
+  --color-royal: #090979;
+  --color-azure: #0066dd;
+  --color-glass: rgb(95 95 145 / 54%);
+
+  /* Superficies y texto */
+  --color-surface: #f5f7fb;
+  --color-surface-raised: #ffffff;
+  --color-ink: #14172b;
+  --color-ink-muted: #4d5369;
+  --color-border-light: #d9deee;
+  --color-border-dark: rgb(255 255 255 / 16%);
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgb(255 255 255 / 92%);
+  --color-on-dark-soft: rgb(255 255 255 / 90%);
+  --color-dark-hover: rgb(255 255 255 / 9%);
+
+  /* Acción y foco */
+  --color-primary: #2447d8;
+  --color-primary-hover: #f5a524;
+  --color-on-primary: #ffffff;
+  --color-on-primary-hover: #17192b;
+  --color-focus: #ffd166;
+
+  /* Estados semánticos (contraste AA con blanco) */
+  --color-success: #3b6f20;
+  --color-danger: #ad252c;
+  --color-warning: #8a5200;
+  --color-neutral-status: #3f456e;
+
+  /* Fondo de la app */
+  --gradient-app: linear-gradient(325deg, #090979 2%, #0066dd 12%, #020024 72%);
+
+  /* Tipografía */
+  --font-sans: 'Roboto Variable', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Radios */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Espaciado base 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Profundidad */
+  --shadow-card: 0 18px 40px -24px rgb(2 0 36 / 55%);
+  --shadow-control: 0 8px 18px -10px rgb(2 0 36 / 45%);
+
+  /* Layout */
+  --content-max: 34rem;
+  --wide-max: 60rem;
+  --header-height: 56px;
+  --page-gutter: 1rem;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: 1.5rem;
+  }
+}
